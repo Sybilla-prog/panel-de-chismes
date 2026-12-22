@@ -297,6 +297,8 @@ article .evidencia{display:inline-block;margin-top:8px;font-size:.92rem;text-und
  background:#0b070a70;color:var(--tinta);border-radius:0 4px 4px 0;
 }
 #avisoPermisos strong{color:var(--oro)}
+#avisoPermisos a{color:#ffda93;text-decoration:underline;text-underline-offset:.18em}
+#avisoPermisos a:is(:hover,:focus-visible){color:#fff0c8;text-decoration-thickness:2px}
 .noche button,.noche .boton{color:#fce5c5;background:#2e2023;border-color:#936f58;border-radius:4px;transition:background-color .16s,border-color .16s}
 .noche .vino,.noche .filtros button[aria-pressed=true]{
  color:#fff9f3;background:linear-gradient(115deg,#9f2d47,#73172b);border:1px solid #d17280;
@@ -489,7 +491,7 @@ article .evidencia{display:inline-block;margin-top:8px;font-size:.92rem;text-und
  <form id="enviar" class="papel">
   <h2>¿Qué se cuenta?</h2>
   <p class="pieNota" id="avisoPublicacion"><strong>El texto se verá al instante y sin firma.</strong> Cualquiera con el enlace podrá leerlo, incluso fuera del foro. Habla de personajes y evita datos personales.</p>
-  <p class="pieNota" id="avisoPermisos">Antes de enviar, comprueba en el panel de suscriptores de Corazón de Bruja que <strong>todos los personajes implicados tienen permiso vigente</strong>. Si alguno ya no aparece, espera a que su usuario renueve el permiso.</p>
+  <p class="pieNota" id="avisoPermisos">Antes de enviar, comprueba en el <a href="https://hp-avada-kedavra.foroactivo.com/t35325-suscriptores" target="_blank" rel="noopener noreferrer" aria-label="Panel de suscriptores de Corazón de Bruja (se abre en otra pestaña)">panel de suscriptores de Corazón de Bruja</a> que <strong>todos los personajes implicados tienen permiso vigente</strong>. Si alguno ya no aparece, espera a que su usuario renueve el permiso.</p>
   <div class="caja">
    <label class="sr" for="texto">Escribe tu chisme</label>
    <textarea rows="3" maxlength="1200" id="texto" aria-describedby="avisoPermisos avisoPublicacion" placeholder="Anoche, en Las Tres Escobas…" required></textarea>
