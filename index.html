@@ -70,6 +70,7 @@ article .lugar{color:var(--vino);font:bold .9rem/1.5 Arial,sans-serif;letter-spa
 .estado{font-size:.88rem;color:#7a4918;background:#fbebcb;border:1px solid #d5ab74;padding:3px 9px;border-radius:4px}
 .publicado{background:#e2edde;border-color:#98b399;color:#265942}
 .utilizado{background:#f5e4e6;border-color:#dcb4b7;color:#823648}
+.descartado{background:#ece9f3;border-color:#b3a5cc;color:#483959}
 article .opciones{margin-top:12px}
 #alta{max-width:400px;margin-top:18px}
 #alta button{width:100%}
@@ -79,8 +80,8 @@ dialog::backdrop{background:#110c0ad9;backdrop-filter:blur(3px)}
 dialog h2{font-size:1.7rem}
 dialog .linea{margin-bottom:15px}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-.radios{justify-content:flex-start;margin:8px 0}
-.radios label{font-weight:400;display:flex;align-items:center;gap:5px;cursor:pointer}
+.radios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.3rem,42%)),1fr));gap:4px 10px;margin:6px 0}
+.radios label{font-weight:400;display:flex;align-items:center;gap:7px;min-height:36px;cursor:pointer}
 input[type=radio]{accent-color:var(--vino);width:16px;height:16px;margin:0}
 #bloque,#carta{font: .85rem/1.5 monospace;overflow-wrap:anywhere}
 #lista{overflow-wrap:anywhere}
@@ -93,7 +94,6 @@ input[type=radio]{accent-color:var(--vino);width:16px;height:16px;margin:0}
  .linea{gap:6px}
  .simple{font-size:.88rem}
  nav a{padding:10px 6px}
- .filtros button{flex:1 0 41%}
  footer{font-size:1rem;gap:9px}
  footer span{max-width:30px}
 }
@@ -121,7 +121,11 @@ article .evidencia{display:inline-block;margin-top:8px;font-size:.92rem;text-und
 .filtros b{font-weight:600}
 .filtros button[aria-pressed=true]{background:#772a37}
 #buscar,#buscarEquipo{font-size:1rem;margin-top:12px;padding:8px 11px}
-@media (max-width:595px){.filtros button{flex:1 0 42%}.muro .linea{justify-content:space-between}}
+@media (max-width:695px){
+ .filtros button{flex:1 0 42%}
+ .filtros button:first-child{flex-basis:100%}
+}
+@media (max-width:595px){.muro .linea{justify-content:space-between}}
 @media (max-width:385px){.filtros button{padding-inline:3px;font-size:.875rem}.radios{row-gap:7px}article .etiqueta{gap:7px}}
 #conClave,#crearPase{margin:18px 0}
 #conClave{max-width:415px}
@@ -330,6 +334,7 @@ article .evidencia{display:inline-block;margin-top:8px;font-size:.92rem;text-und
 .noche .estado{color:#fbd490;background:#352310;border-color:#977040}
 .noche .publicado{color:#bcf3db;background:#122d25;border-color:#4c926e}
 .noche .utilizado{color:#ffb8cb;background:#421928;border-color:#a0516d}
+.noche .descartado{color:#e2d7fd;background:#2c233e;border-color:#907ab6}
 .noche dialog{background:linear-gradient(128deg,#301a21,#161013 60%);border-color:#ad8656;box-shadow:0 15px 48px #070403ef}
 .noche dialog::backdrop{background:#050305d9}
 .noche #lista .linea,.noche #pase{border-color:#745045}
@@ -495,7 +500,7 @@ article .evidencia{display:inline-block;margin-top:8px;font-size:.92rem;text-und
   <label class="sr" for="buscar">Buscar por referencia, lugar o texto</label>
   <input id="buscar" type="search" placeholder="Busca tu referencia o una frase…">
   <details class="leyenda"><summary>¿Qué significa cada estado?</summary>
-  <p>Todos los envíos aparecen aquí desde el primer momento. «Pendiente» significa que la revista aún no ha marcado un uso. «Publicado» indica que salió en la revista. «Utilizado» indica que sirvió para otro contenido. Abre el historial para ver los cambios.</p></details><p id="avisoPublico" role="status">Abriendo el tablón…</p><div id="publicados"></div></section>
+  <p>«Pendiente» significa que el chisme sigue en revisión. «Publicado» indica que salió en la revista y «Utilizado» que sirvió para otro contenido. «Descartado» significa que la redacción ha decidido no usarlo. Puedes consultar los cambios en el historial.</p></details><p id="avisoPublico" role="status">Abriendo el tablón…</p><div id="publicados"></div></section>
 </section>
 <section id="equipo" hidden>
  <div class="papel">
@@ -515,7 +520,7 @@ article .evidencia{display:inline-block;margin-top:8px;font-size:.92rem;text-und
  <div id="despacho" hidden>
   <div class="linea"><h2>La redacción</h2><div class="grupo"><button id="personas" class="simple">Equipo</button><button id="abrirTema" class="simple" hidden aria-haspopup="dialog"><svg aria-hidden="true"><use href="#brillo"/></svg>Ambientación</button><button id="salirClave" class="simple" hidden>Salir</button><button id="foro" class="simple"><svg><use href="#copiar"/></svg>Insertar en el foro</button></div></div>
   <p class="pieNota" id="sesion"></p>
-  <p class="pieNota">Todos los envíos son públicos. Marca «Publicado» si salió en la revista o «Utilizado» si sirvió para otro contenido.</p>
+  <p class="pieNota">Marca «Publicado» si salió en la revista, «Utilizado» si sirvió para otro contenido o «Descartado» si no vais a usarlo, por ejemplo, por falta de permiso.</p>
   <div class="filtros" id="filtros"></div>
   <label class="sr" for="buscarEquipo">Buscar un chisme</label><input id="buscarEquipo" type="search" placeholder="Busca por referencia, lugar o texto…"><div id="bandeja"></div>
  </div>
@@ -528,10 +533,15 @@ article .evidencia{display:inline-block;margin-top:8px;font-size:.92rem;text-und
  <form id="editar"><label>Lugar o título<input maxlength="70" id="titulo"></label>
  <label>Chisme<textarea id="cuerpo" required maxlength="1200" rows="6"></textarea></label>
  <fieldset><legend>Estado</legend>
- <div class="radios"><label><input type="radio" name="estado" value="espera">Pendiente</label><label><input type="radio" name="estado" value="publicado">Publicado</label><label><input type="radio" name="estado" value="utilizado">Utilizado</label></div>
+ <div class="radios">
+  <label><input type="radio" name="estado" value="espera">Pendiente</label>
+  <label><input type="radio" name="estado" value="publicado">Publicado</label>
+  <label><input type="radio" name="estado" value="utilizado">Utilizado</label>
+  <label><input type="radio" name="estado" value="descartado">Descartado</label>
+ </div>
  </fieldset>
  <label id="campoEnlace">Enlace al tema de Avada (opcional)<input id="enlace" maxlength="1200" type="url" placeholder="https://hp-avada-kedavra.foroactivo.com/…"></label>
- <p class="pieNota" id="visibilidad"></p>
+ <p class="pieNota" id="visibilidad" aria-live="polite"></p>
  <div class="linea"><button type="button" class="simple" id="eliminar">Retirar texto</button><button class="vino" id="guardar">Guardar</button></div>
  <p class="respuesta" role="alert"></p></form>
 </dialog>
@@ -581,7 +591,7 @@ const redaccion=!embed&&(base?new URLSearchParams(location.search).has('redaccio
 const ubicacionRedaccion=()=>base?location.origin+location.pathname+'?redaccion':location.origin+'/redaccion';
 let claveActual='';
 const $=id=>document.getElementById(id);
-const nombres={todos:'Todos',espera:'Pendiente',publicado:'Publicado',utilizado:'Utilizado'};
+const nombres={todos:'Todos',espera:'Pendiente',publicado:'Publicado',utilizado:'Utilizado',descartado:'Descartado'};
 const fecha=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'});
 let yo, lista=[],filtro='todos',actual,vuelta=0,firma='';
 if(embed)document.body.classList.add('hilo');
@@ -879,8 +889,10 @@ $('alta').onsubmit=e=>{
 };
 function visibilidad(){
  const estado=$('editar').elements.estado.value;
- $('campoEnlace').hidden=$('enlace').disabled=estado==='espera';
- $('visibilidad').textContent='El cambio de estado y cualquier edición del texto constarán en el historial público.';
+ $('campoEnlace').hidden=$('enlace').disabled=!['publicado','utilizado'].includes(estado);
+ $('visibilidad').textContent=estado==='descartado'
+   ?'El texto seguirá visible y el descarte constará en el historial público. Si llega el permiso, puedes volver a marcarlo como pendiente.'
+   :'El cambio de estado y cualquier edición del texto constarán en el historial público.';
  $('guardar').textContent='Guardar';
 }
 function abrirFicha(item){
